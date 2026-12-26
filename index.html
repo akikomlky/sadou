@@ -1,0 +1,4566 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#354e3d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="茶道具帖">
+
+<title>わたしの茶道具帖</title>
+
+<style>
+
+/* ==============================
+   基本のデザイン
+============================== */
+
+:root {
+    --paper: #f5f2e9;
+    --white: #fffefa;
+    --green: #354e3d;
+    --green2: #536e57;
+    --light: #e8ede4;
+    --gold: #a68446;
+    --red: #a44939;
+    --ink: #35352f;
+    --gray: #757468;
+    --line: #ded9ca;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--paper);
+    background-image:
+        radial-gradient(
+            rgba(100,80,40,.045) 0.7px,
+            transparent 0.7px
+        );
+    background-size: 5px 5px;
+    font-family:
+        "Hiragino Kaku Gothic ProN",
+        "Yu Gothic",
+        "Meiryo",
+        sans-serif;
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+h1,h2,h3,h4,p {
+    margin-top: 0;
+}
+
+h1,h2,h3,h4 {
+    font-family:
+        "Hiragino Mincho ProN",
+        "Yu Mincho",
+        "YuMincho",
+        serif;
+    font-weight: 600;
+}
+
+button,input,textarea,select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid #a8b99b;
+    outline-offset: 3px;
+}
+
+/* ==============================
+   タイトル
+============================== */
+
+header {
+    position: relative;
+    background: var(--green);
+    color: #fffdf3;
+    text-align: center;
+    padding: 42px 15px 35px;
+    border-bottom: 4px solid #b99a60;
+    overflow: hidden;
+}
+
+header::before,
+header::after {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+header::before {
+    left: -80px;
+    top: -110px;
+}
+
+header::after {
+    right: -55px;
+    bottom: -145px;
+}
+
+.emblem {
+    width: 54px;
+    height: 54px;
+    border: 1px solid #cbb582;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    font-family: serif;
+    font-size: 28px;
+    color: #e4cf9e;
+    line-height: 52px;
+}
+
+header h1 {
+    font-size: clamp(27px,5vw,39px);
+    letter-spacing: .13em;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #dedfcb;
+    font-family: serif;
+    font-size: 15px;
+    letter-spacing: .15em;
+    margin: 0;
+}
+
+/* ==============================
+   全体の配置
+============================== */
+
+main {
+    width: min(1120px,92%);
+    margin: 27px auto 60px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 18px 0;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    text-align: center;
+    border-right: 1px solid var(--line);
+}
+
+.stat:last-child {
+    border-right: none;
+}
+
+.stat strong {
+    font-size: 34px;
+    font-family: Georgia,serif;
+    color: var(--green);
+    display: block;
+    line-height: 1.3;
+}
+
+.stat span {
+    font-size: 15px;
+    color: var(--gray);
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.primary,
+.secondary,
+.danger,
+.small-button {
+    border-radius: 9px;
+    padding: 12px 18px;
+    min-height: 46px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.primary {
+    background: var(--green);
+    border: 1px solid var(--green);
+    color: white;
+}
+
+.primary:hover {
+    background: var(--green2);
+}
+
+.secondary {
+    background: var(--white);
+    border: 1px solid var(--green2);
+    color: var(--green);
+}
+
+.secondary:hover {
+    background: var(--light);
+}
+
+.danger {
+    color: var(--red);
+    background: white;
+    border: 1px solid #dec1ba;
+}
+
+.small-button {
+    background: white;
+    color: var(--green);
+    border: 1px solid var(--line);
+    font-size: 15px;
+    padding: 8px 14px;
+}
+
+/* ==============================
+   タブ
+============================== */
+
+.tabs {
+    display: flex;
+    border-bottom: 1px solid #c8c4b5;
+    margin-bottom: 22px;
+}
+
+.tab {
+    flex: 1;
+    padding: 13px 4px;
+    border: none;
+    background: transparent;
+    color: var(--gray);
+    font-size: 18px;
+    border-bottom: 3px solid transparent;
+}
+
+.tab.active {
+    color: var(--green);
+    font-weight: bold;
+    border-bottom-color: var(--green);
+}
+
+/* ==============================
+   検索
+============================== */
+
+.search-box {
+    margin-bottom: 24px;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+input:not([type="checkbox"]),
+select,
+textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    color: var(--ink);
+    border: 1px solid #d4cebf;
+    border-radius: 9px;
+    background: var(--white);
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+input[type="date"] {
+    min-height: 50px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #99978e;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--green2);
+}
+
+.result-count {
+    color: var(--gray);
+    font-size: 15px;
+    margin-bottom: 13px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    color: var(--green);
+    margin: 0;
+    font-size: 25px;
+}
+
+.section-heading::after {
+    content: "";
+    height: 1px;
+    background: var(--line);
+    flex: 1;
+}
+
+/* ==============================
+   お道具カード
+============================== */
+
+.grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill,minmax(min(100%,275px),1fr));
+    gap: 22px;
+}
+
+.card {
+    position: relative;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    box-shadow: 0 4px 12px rgba(70,60,35,.055);
+}
+
+.card-image {
+    height: 245px;
+    background: #ebe7dc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    padding: 0;
+    border: none;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.no-image {
+    color: #8b937e;
+    font-family: serif;
+    font-size: 30px;
+    letter-spacing: .2em;
+    background: #e9ece2;
+}
+
+.photo-count {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    background: rgba(30,30,25,.65);
+    color: white;
+    border-radius: 20px;
+    font-size: 13px;
+    padding: 3px 12px;
+}
+
+.favorite-button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.94);
+    color: var(--red);
+    border: 1px solid #e2d9cc;
+    font-size: 26px;
+    line-height: 1;
+    z-index: 1;
+}
+
+.card-body {
+    padding: 20px;
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--green);
+    background: var(--light);
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-size: 14px;
+    margin: 0 5px 8px 0;
+}
+
+.season-tag {
+    color: #806329;
+    background: #f3ebd8;
+}
+
+.card h3 {
+    font-size: 23px;
+    color: var(--green);
+    margin: 3px 0;
+    line-height: 1.6;
+}
+
+.reading {
+    color: var(--gray);
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.info {
+    font-size: 16px;
+    margin: 5px 0;
+    overflow-wrap: anywhere;
+}
+
+.info-label {
+    color: var(--gray);
+    margin-right: 8px;
+}
+
+.note-preview {
+    white-space: pre-wrap;
+    font-size: 16px;
+    margin: 13px 0 0;
+    color: #5c5b51;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 18px;
+    border-top: 1px solid var(--line);
+}
+
+.card-date {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+/* ==============================
+   茶会カード
+============================== */
+
+.event-card {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 25px;
+    background: var(--white);
+    margin-bottom: 22px;
+    overflow-wrap: anywhere;
+}
+
+.event-card h3 {
+    font-size: 24px;
+    color: var(--green);
+    margin: 5px 0;
+}
+
+.event-date {
+    color: var(--gold);
+    font-size: 17px;
+}
+
+.theme-box {
+    margin: 15px 0;
+    padding: 15px 18px;
+    background: #f6f1e5;
+    border-left: 3px solid var(--gold);
+    border-radius: 4px;
+}
+
+.theme-title {
+    color: #795e2d;
+    font-size: 20px;
+    font-family: serif;
+    font-weight: bold;
+    margin: 0;
+}
+
+.long-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 2;
+    margin: 8px 0;
+}
+
+.event-photos {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    margin: 15px 0;
+    padding-bottom: 5px;
+}
+
+.event-photos img {
+    width: 120px;
+    height: 120px;
+    border-radius: 7px;
+    object-fit: cover;
+}
+
+.event-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+/* ==============================
+   ダイアログ
+============================== */
+
+dialog {
+    width: min(730px,94%);
+    max-height: 92dvh;
+    max-height: min(92dvh,1000px);
+    border: none;
+    border-radius: 16px;
+    padding: 0;
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: 0 15px 70px rgba(0,0,0,.25);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+    background: rgba(25,34,25,.55);
+}
+
+.dialog-head {
+    position: sticky;
+    top: 0;
+    background: var(--white);
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--line);
+}
+
+.dialog-head h2 {
+    color: var(--green);
+    font-size: 23px;
+    margin: 0;
+}
+
+.close-button {
+    background: transparent;
+    border: none;
+    font-size: 29px;
+    color: var(--gray);
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.dialog-content {
+    padding: 24px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--green);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.required {
+    color: var(--red);
+    font-size: 13px;
+    margin-left: 6px;
+}
+
+.help {
+    color: var(--gray);
+    font-size: 14px;
+    margin: 6px 0;
+}
+
+.favorite-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: var(--red);
+}
+
+.favorite-check input {
+    width: 23px;
+    height: 23px;
+    accent-color: var(--red);
+}
+
+.save-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+    margin-top: 20px;
+}
+
+.save-row .primary {
+    flex: 1;
+}
+
+.wide {
+    width: 100%;
+}
+
+.photo-picker {
+    width: 100%;
+    padding: 20px 12px;
+    border: 2px dashed #a9b39e;
+    color: var(--green);
+    background: #f2f5ee;
+    border-radius: 10px;
+    font-size: 17px;
+}
+
+.preview-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill,minmax(100px,1fr));
+    gap: 12px;
+    margin-top: 13px;
+}
+
+.preview-item {
+    position: relative;
+}
+
+.preview-item img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.preview-item button {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,.95);
+    border: none;
+    border-radius: 50%;
+    color: var(--red);
+    font-size: 22px;
+}
+
+/* ==============================
+   詳細表示
+============================== */
+
+.detail-title {
+    color: var(--green);
+    font-size: 29px;
+    margin: 0 0 5px;
+    overflow-wrap: anywhere;
+}
+
+.detail-row {
+    display: grid;
+    grid-template-columns: 115px 1fr;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+    padding: 11px 0;
+    overflow-wrap: anywhere;
+}
+
+.detail-label {
+    color: var(--gray);
+    font-size: 15px;
+}
+
+.detail-gallery {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(min(100%,160px),1fr));
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.gallery-button {
+    padding: 0;
+    border: none;
+    background: #ece8de;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.gallery-button img {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    display: block;
+}
+
+#viewer {
+    background: #151713;
+    color: white;
+    width: min(1000px,100%);
+    max-width: 100%;
+    max-height: 100dvh;
+}
+
+#viewer::backdrop {
+    background: rgba(0,0,0,.9);
+}
+
+#largePhoto {
+    width: 100%;
+    height: 75dvh;
+    object-fit: contain;
+    display: block;
+}
+
+.viewer-controls {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+}
+
+.viewer-controls button {
+    background: transparent;
+    color: white;
+    border: 1px solid #777;
+    border-radius: 8px;
+    min-height: 44px;
+    padding: 6px 15px;
+}
+
+/* ==============================
+   その他
+============================== */
+
+.empty {
+    padding: 60px 20px;
+    text-align: center;
+    border: 1px dashed #c9c3b1;
+    background: rgba(255,255,255,.4);
+    border-radius: 12px;
+    color: var(--gray);
+}
+
+.empty h3 {
+    color: var(--green);
+    font-size: 22px;
+}
+
+.empty p {
+    margin: 0;
+}
+
+.backup {
+    margin-top: 45px;
+    padding: 22px;
+    background: #eeebe1;
+    border-radius: 12px;
+}
+
+.backup summary {
+    color: var(--green);
+    font-size: 17px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.backup p {
+    font-size: 15px;
+    margin: 15px 0;
+}
+
+.backup-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.notice {
+    padding: 15px;
+    border-radius: 8px;
+    background: #ffe8dc;
+    color: #913d27;
+    margin-bottom: 20px;
+}
+
+#toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90%;
+    padding: 12px 24px;
+    border-radius: 10px;
+    background: var(--green);
+    color: white;
+    z-index: 50;
+    box-shadow: 0 4px 15px rgba(0,0,0,.15);
+    text-align: center;
+}
+
+footer {
+    padding: 25px 15px 40px;
+    text-align: center;
+    color: var(--gray);
+    font-size: 13px;
+}
+
+/* ==============================
+   スマートフォン用
+============================== */
+
+@media(max-width:600px) {
+
+    header {
+        padding: 28px 12px 25px;
+    }
+
+    header h1 {
+        letter-spacing: .07em;
+    }
+
+    main {
+        margin-top: 20px;
+        width: 92%;
+    }
+
+    .stat strong {
+        font-size: 30px;
+    }
+
+    .stat span {
+        font-size: 14px;
+    }
+
+    .tab {
+        font-size: 16px;
+    }
+
+    .actions {
+        gap: 9px;
+    }
+
+    .actions button {
+        font-size: 16px;
+        padding: 14px 5px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .card-image {
+        height: 285px;
+    }
+
+    .event-card {
+        padding: 18px;
+    }
+
+    .dialog-content {
+        padding: 18px;
+    }
+
+    .dialog-head {
+        padding: 12px 18px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .detail-row {
+        grid-template-columns: 90px 1fr;
+    }
+
+    .save-row button {
+        font-size: 16px;
+    }
+
+    .backup-buttons button {
+        width: 100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="emblem">茶</div>
+    <h1>わたしの茶道具帖</h1>
+    <p>一座一会の記憶を、ここに。</p>
+</header>
+
+<main>
+
+    <div id="warning" class="notice" role="alert" hidden></div>
+
+    <!-- 記録件数 -->
+
+    <div class="stats">
+
+        <div class="stat">
+            <strong id="eventCount">0</strong>
+            <span>茶会・稽古</span>
+        </div>
+
+        <div class="stat">
+            <strong id="itemCount">0</strong>
+            <span>お道具</span>
+        </div>
+
+        <div class="stat">
+            <strong id="favoriteCount">0</strong>
+            <span>お気に入り</span>
+        </div>
+
+    </div>
+
+    <!-- 新規登録 -->
+
+    <div class="actions">
+
+        <button class="secondary" id="newEvent" disabled>
+            ＋ 茶会を記録
+        </button>
+
+        <button class="primary" id="newItem" disabled>
+            ＋ お道具を記録
+        </button>
+
+    </div>
+
+    <!-- 表示の切り替え -->
+
+    <nav class="tabs" aria-label="記録の表示切り替え">
+
+        <button class="tab active" data-tab="items">
+            お道具
+        </button>
+
+        <button class="tab" data-tab="events">
+            茶会・稽古
+        </button>
+
+        <button class="tab" data-tab="favorites">
+            ♡ お気に入り
+        </button>
+
+    </nav>
+
+    <!-- 検索と絞り込み -->
+
+    <div class="search-box">
+
+        <input
+            type="search"
+            id="search"
+            aria-label="キーワード検索"
+            placeholder="名称・作者・銘・テーマ・場所などを検索">
+
+        <div class="filters" id="itemFilters">
+
+            <select id="categoryFilter" aria-label="種類で絞り込み">
+                <option value="">すべての種類</option>
+            </select>
+
+            <select id="seasonFilter" aria-label="季節で絞り込み">
+                <option value="">すべての季節</option>
+            </select>
+
+        </div>
+
+        <div class="filters">
+
+            <input
+                type="month"
+                id="monthFilter"
+                aria-label="年月で絞り込み">
+
+            <button class="small-button" id="clearFilters">
+                絞り込みを解除
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="section-heading">
+        <h2 id="sectionTitle">お道具一覧</h2>
+    </div>
+
+    <div id="resultCount" class="result-count"></div>
+
+    <div id="list"></div>
+
+    <div class="empty" id="empty" hidden>
+        <h3 id="emptyTitle"></h3>
+        <p id="emptyText"></p>
+    </div>
+
+    <!-- バックアップ -->
+
+    <details class="backup">
+
+        <summary>記録のバックアップ・復元</summary>
+
+        <p>
+            茶会、お道具、写真をまとめて保存できます。
+            機種変更やブラウザのデータ消去に備えて、
+            定期的にバックアップしてください。
+        </p>
+
+        <div class="backup-buttons">
+
+            <button class="secondary" id="exportButton" disabled>
+                バックアップを保存
+            </button>
+
+            <button class="secondary" id="importButton" disabled>
+                バックアップから復元
+            </button>
+
+            <input
+                type="file"
+                id="importFile"
+                accept=".json,application/json"
+                hidden>
+
+        </div>
+
+        <p>
+            現在は端末内保存です。
+            バックアップファイルには写真や覚え書きも含まれます。
+            大切に保管してください。
+        </p>
+
+    </details>
+
+</main>
+
+<footer>
+    わたしの茶道具帖<br>
+    記録はこの端末のブラウザ内に保存されます。
+</footer>
+
+<!-- ==============================
+     茶会の登録・編集
+============================== -->
+
+<dialog id="eventDialog">
+
+    <div class="dialog-head">
+
+        <h2 id="eventDialogTitle">茶会・稽古の記録</h2>
+
+        <button
+            type="button"
+            class="close-button"
+            data-close="eventDialog"
+            aria-label="閉じる">×</button>
+
+    </div>
+
+    <form id="eventForm" class="dialog-content">
+
+        <div class="form-group">
+
+            <label for="eventDate">日付</label>
+
+            <input type="date" id="eventDate">
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="eventName">
+                茶会名・お稽古名
+                <span class="required">必須</span>
+            </label>
+
+            <input
+                type="text"
+                id="eventName"
+                placeholder="例：七夕の茶会"
+                required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="eventPlace">場所・茶室</label>
+
+            <input
+                type="text"
+                id="eventPlace"
+                placeholder="例：京都国立博物館　洗心庵">
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="eventTheme">テーマ</label>
+
+            <input
+                type="text"
+                id="eventTheme"
+                placeholder="例：七夕、月見、名残、初釜">
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="eventThemeDetail">テーマ詳細</label>
+
+            <textarea
+                id="eventThemeDetail"
+                rows="8"
+                placeholder="亭主の趣向やテーマに込められた思い、お道具の取り合わせなどを自由に記録してください。"></textarea>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="eventNote">覚え書き</label>
+
+            <textarea
+                id="eventNote"
+                rows="5"
+                placeholder="先生のお話、ご一緒した方、印象に残ったことなど"></textarea>
+
+        </div>
+
+        <div class="save-row">
+
+            <button
+                type="button"
+                class="secondary"
+                data-close="eventDialog">
+                キャンセル
+            </button>
+
+            <button type="submit" class="primary" id="saveEvent">
+                茶会を保存する
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<!-- ==============================
+     お道具の登録・編集
+============================== -->
+
+<dialog id="itemDialog">
+
+    <div class="dialog-head">
+
+        <h2 id="itemDialogTitle">お道具の記録</h2>
+
+        <button
+            type="button"
+            class="close-button"
+            data-close="itemDialog"
+            aria-label="閉じる">×</button>
+
+    </div>
+
+    <form id="itemForm" class="dialog-content">
+
+        <div class="form-group">
+
+            <label for="itemEvent">関連する茶会・お稽古</label>
+
+            <select id="itemEvent">
+                <option value="">茶会に関連付けずに登録</option>
+            </select>
+
+            <p class="help">
+                単独での登録もできます。
+            </p>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="itemDate">日付</label>
+
+            <input type="date" id="itemDate">
+
+            <p class="help" id="dateHelp">
+                茶会を選択すると、その茶会の日付を使用します。
+            </p>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>写真</label>
+
+            <button type="button" class="photo-picker" id="photoButton">
+                ＋ 写真を選ぶ
+            </button>
+
+            <input
+                type="file"
+                id="photoInput"
+                accept="image/*"
+                multiple
+                hidden>
+
+            <p class="help" id="photoHelp">
+                複数枚登録できます。最初の1枚が表紙になります。
+            </p>
+
+            <div id="photoPreview" class="preview-grid"></div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="itemCategory">お道具の種類</label>
+
+            <select id="itemCategory">
+                <option value="">種類を選択</option>
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="itemName">
+                名称
+                <span class="required">必須</span>
+            </label>
+
+            <input
+                type="text"
+                id="itemName"
+                placeholder="例：尾垂釜"
+                required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="itemReading">読み方</label>
+
+            <input
+                type="text"
+                id="itemReading"
+                placeholder="例：おだれがま">
+
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+
+                <label for="itemMei">銘</label>
+
+                <input
+                    type="text"
+                    id="itemMei"
+                    placeholder="例：天の川">
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="itemArtist">作者・窯元</label>
+
+                <input
+                    type="text"
+                    id="itemArtist"
+                    placeholder="作者名・窯元など">
+
+            </div>
+
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+
+                <label for="itemEra">時代</label>
+
+                <input
+                    type="text"
+                    id="itemEra"
+                    placeholder="例：江戸時代">
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="itemSeason">季節</label>
+
+                <select id="itemSeason">
+                    <option value="">季節を選択</option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="itemNote">覚え書き</label>
+
+            <textarea
+                id="itemNote"
+                rows="8"
+                placeholder="お道具の特徴、由来、見どころ、先生から教わったことなど"></textarea>
+
+        </div>
+
+        <label class="favorite-check">
+
+            <input type="checkbox" id="itemFavorite">
+
+            ♡ お気に入りに登録
+
+        </label>
+
+        <div class="save-row">
+
+            <button
+                type="button"
+                class="secondary"
+                data-close="itemDialog">
+                キャンセル
+            </button>
+
+            <button type="submit" class="primary" id="saveItem">
+                お道具を保存する
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<!-- ==============================
+     記録の詳細表示
+============================== -->
+
+<dialog id="detailDialog">
+
+    <div class="dialog-head">
+
+        <h2 id="detailHeading">記録の詳細</h2>
+
+        <button
+            type="button"
+            class="close-button"
+            data-close="detailDialog"
+            aria-label="閉じる">×</button>
+
+    </div>
+
+    <div id="detailContent" class="dialog-content"></div>
+
+</dialog>
+
+<!-- ==============================
+     写真の拡大表示
+============================== -->
+
+<dialog id="viewer">
+
+    <img id="largePhoto" alt="お道具の拡大写真">
+
+    <div class="viewer-controls">
+
+        <button id="prevPhoto" aria-label="前の写真">＜</button>
+
+        <span id="photoNumber"></span>
+
+        <button id="nextPhoto" aria-label="次の写真">＞</button>
+
+        <button data-close="viewer">閉じる</button>
+
+    </div>
+
+</dialog>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+
+/* ==============================
+   基本設定
+============================== */
+
+const $ = id => document.getElementById(id);
+
+const categories = [
+    "掛物",
+    "花入",
+    "茶花",
+    "香合",
+    "香",
+    "釜",
+    "風炉",
+    "炉縁",
+    "水指",
+    "茶入",
+    "薄茶器・棗",
+    "茶碗",
+    "茶杓",
+    "茶筅",
+    "茶巾",
+    "仕覆",
+    "帛紗",
+    "古帛紗",
+    "建水",
+    "蓋置",
+    "柄杓",
+    "棚",
+    "台子",
+    "風炉先屏風",
+    "炭道具",
+    "菓子器",
+    "主菓子",
+    "干菓子",
+    "抹茶",
+    "懐石道具",
+    "懐石料理",
+    "待合の道具",
+    "その他"
+];
+
+const seasons = [
+    "春",
+    "初夏",
+    "夏",
+    "秋",
+    "晩秋",
+    "冬",
+    "新春",
+    "通年"
+];
+
+let db = null;
+let events = [];
+let items = [];
+
+let currentTab = "items";
+
+let editingEventId = null;
+let editingItemId = null;
+
+let draftPhotos = [];
+let viewingPhotos = [];
+let viewingIndex = 0;
+
+let processingPhotos = false;
+let photoSession = 0;
+let saving = false;
+let toastTimer;
+
+const eventFields = {
+    name: "eventName",
+    date: "eventDate",
+    place: "eventPlace",
+    theme: "eventTheme",
+    themeDetail: "eventThemeDetail",
+    note: "eventNote"
+};
+
+const itemFields = {
+    eventId: "itemEvent",
+    date: "itemDate",
+    category: "itemCategory",
+    name: "itemName",
+    reading: "itemReading",
+    mei: "itemMei",
+    artist: "itemArtist",
+    era: "itemEra",
+    season: "itemSeason",
+    note: "itemNote"
+};
+
+/* ==============================
+   共通の便利な処理
+============================== */
+
+function newId() {
+
+    if (window.crypto && crypto.randomUUID) {
+        return crypto.randomUUID();
+    }
+
+    return Date.now().toString(36)
+        + "-"
+        + Math.random().toString(36).slice(2);
+}
+
+function today() {
+
+    const d = new Date();
+
+    return d.getFullYear()
+        + "-"
+        + String(d.getMonth() + 1).padStart(2,"0")
+        + "-"
+        + String(d.getDate()).padStart(2,"0");
+}
+
+function formatDate(value) {
+
+    if (!value) return "";
+
+    const parts = value.split("-");
+
+    if (parts.length !== 3) return value;
+
+    return parts[0] + "年"
+        + Number(parts[1]) + "月"
+        + Number(parts[2]) + "日";
+}
+
+function element(tag, className, text) {
+
+    const el = document.createElement(tag);
+
+    if (className) el.className = className;
+
+    if (text !== undefined) {
+        el.textContent = text;
+    }
+
+    return el;
+}
+
+function button(text, className, action) {
+
+    const b = element("button",className,text);
+
+    b.type = "button";
+
+    b.addEventListener("click",action);
+
+    return b;
+}
+
+function notify(text) {
+
+    clearTimeout(toastTimer);
+
+    $("toast").textContent = text;
+    $("toast").hidden = false;
+
+    toastTimer = setTimeout(() => {
+        $("toast").hidden = true;
+    },3500);
+}
+
+function fillSelect(id,values) {
+
+    values.forEach(value => {
+
+        const option = new Option(value,value);
+
+        $(id).appendChild(option);
+
+    });
+}
+
+function findEvent(id) {
+    return events.find(event => event.id === id);
+}
+
+function relatedItems(eventId) {
+    return items.filter(item => item.eventId === eventId);
+}
+
+function effectiveDate(item) {
+
+    const event = findEvent(item.eventId);
+
+    return event ? event.date : item.date;
+}
+
+function readFields(fields) {
+
+    const result = {};
+
+    Object.entries(fields).forEach(([key,id]) => {
+        result[key] = $(id).value.trim();
+    });
+
+    return result;
+}
+
+function setFields(fields,record) {
+
+    Object.entries(fields).forEach(([key,id]) => {
+        $(id).value = record[key] || "";
+    });
+}
+
+function showDialog(id) {
+
+    const dialog = $(id);
+
+    if (!dialog.open) {
+        dialog.showModal();
+    }
+
+    dialog.scrollTop = 0;
+}
+
+function closeDialog(id) {
+
+    if (saving) return;
+
+    if (id === "itemDialog") {
+        photoSession++;
+        processingPhotos = false;
+    }
+
+    $(id).close();
+}
+
+document.querySelectorAll("[data-close]").forEach(b => {
+
+    b.addEventListener("click",() => {
+
+        closeDialog(b.dataset.close);
+
+    });
+
+});
+
+$("itemDialog").addEventListener("close",() => {
+
+    photoSession++;
+    processingPhotos = false;
+    draftPhotos = [];
+
+    $("photoPreview").replaceChildren();
+
+});
+
+document.querySelectorAll("dialog").forEach(dialog => {
+
+    dialog.addEventListener("cancel",event => {
+
+        if (saving) event.preventDefault();
+
+    });
+
+});
+
+function updateSaveButtons() {
+
+    $("saveItem").disabled = saving || processingPhotos;
+    $("saveEvent").disabled = saving;
+    $("photoButton").disabled = saving || processingPhotos;
+
+    $("saveItem").textContent =
+        processingPhotos
+        ? "写真を読み込んでいます…"
+        : saving
+        ? "保存中…"
+        : "お道具を保存する";
+
+    $("saveEvent").textContent =
+        saving ? "保存中…" : "茶会を保存する";
+}
+
+/* ==============================
+   IndexedDBによる保存
+============================== */
+
+function openDatabase() {
+
+    return new Promise((resolve,reject) => {
+
+        const request = indexedDB.open("TeaUtensilNotebook",1);
+
+        request.onupgradeneeded = () => {
+
+            const database = request.result;
+
+            if (!database.objectStoreNames.contains("events")) {
+
+                database.createObjectStore(
+                    "events",
+                    {keyPath:"id"}
+                );
+            }
+
+            if (!database.objectStoreNames.contains("items")) {
+
+                database.createObjectStore(
+                    "items",
+                    {keyPath:"id"}
+                );
+            }
+        };
+
+        request.onsuccess = () => resolve(request.result);
+
+        request.onerror = () => reject(request.error);
+
+        request.onblocked = () => {
+
+            $("warning").hidden = false;
+            $("warning").textContent =
+                "ほかのタブで茶道具帖を開いている場合は、閉じてください。";
+        };
+    });
+}
+
+function getAll(storeName) {
+
+    return new Promise((resolve,reject) => {
+
+        const transaction = db.transaction(
+            storeName,
+            "readonly"
+        );
+
+        const request = transaction
+            .objectStore(storeName)
+            .getAll();
+
+        request.onsuccess = () => resolve(request.result);
+
+        request.onerror = () => reject(request.error);
+
+        transaction.onabort = () => reject(transaction.error);
+
+    });
+}
+
+function writeDatabase(storeNames,operation) {
+
+    return new Promise((resolve,reject) => {
+
+        const transaction = db.transaction(
+            storeNames,
+            "readwrite"
+        );
+
+        transaction.oncomplete = () => resolve();
+
+        transaction.onabort = () => {
+
+            reject(
+                transaction.error ||
+                new Error("保存できませんでした。")
+            );
+        };
+
+        try {
+
+            operation(transaction);
+
+        } catch (error) {
+
+            transaction.abort();
+            reject(error);
+        }
+
+    });
+}
+
+async function refresh() {
+
+    [events,items] = await Promise.all([
+        getAll("events"),
+        getAll("items")
+    ]);
+
+    render();
+}
+
+async function runSave(operation) {
+
+    if (saving || !db) return false;
+
+    saving = true;
+    updateSaveButtons();
+
+    try {
+
+        await operation();
+
+        await refresh();
+
+        return true;
+
+    } catch (error) {
+
+        console.error(error);
+
+        if (error.name === "QuotaExceededError") {
+
+            alert(
+                "保存容量が不足しています。"
+                + "写真の枚数や端末の空き容量をご確認ください。"
+            );
+
+        } else {
+
+            alert(
+                "保存処理に失敗しました。"
+                + "記録の状態を確認してください。"
+            );
+        }
+
+        return false;
+
+    } finally {
+
+        saving = false;
+        updateSaveButtons();
+    }
+}
+
+/* ==============================
+   写真の縮小
+============================== */
+
+function resizePhoto(file) {
+
+    return new Promise((resolve,reject) => {
+
+        const img = new Image();
+
+        const url = URL.createObjectURL(file);
+
+        img.onload = () => {
+
+            URL.revokeObjectURL(url);
+
+            try {
+
+                const maxSize = 1400;
+
+                const scale = Math.min(
+                    1,
+                    maxSize / img.naturalWidth,
+                    maxSize / img.naturalHeight
+                );
+
+                const canvas = document.createElement("canvas");
+
+                canvas.width = Math.max(
+                    1,
+                    Math.round(img.naturalWidth * scale)
+                );
+
+                canvas.height = Math.max(
+                    1,
+                    Math.round(img.naturalHeight * scale)
+                );
+
+                const ctx = canvas.getContext("2d");
+
+                if (!ctx) {
+                    throw new Error("画像を処理できません。");
+                }
+
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0,0,canvas.width,canvas.height);
+
+                ctx.drawImage(
+                    img,
+                    0,
+                    0,
+                    canvas.width,
+                    canvas.height
+                );
+
+                const result = canvas.toDataURL(
+                    "image/jpeg",
+                    .86
+                );
+
+                if (!result.startsWith("data:image/jpeg")) {
+                    throw new Error("写真を変換できません。");
+                }
+
+                resolve(result);
+
+            } catch (error) {
+
+                reject(error);
+            }
+        };
+
+        img.onerror = () => {
+
+            URL.revokeObjectURL(url);
+
+            reject(new Error("画像を読み込めません。"));
+        };
+
+        img.src = url;
+
+    });
+}
+
+$("photoButton").addEventListener("click",() => {
+
+    $("photoInput").click();
+
+});
+
+$("photoInput").addEventListener("change",async () => {
+
+    const files = Array.from($("photoInput").files);
+
+    $("photoInput").value = "";
+
+    if (!files.length) return;
+
+    const session = ++photoSession;
+
+    processingPhotos = true;
+    updateSaveButtons();
+
+    let failed = 0;
+
+    for (let i = 0; i < files.length; i++) {
+
+        if (session !== photoSession) return;
+
+        $("photoHelp").textContent =
+            "写真を読み込んでいます "
+            + (i + 1) + " / " + files.length;
+
+        try {
+
+            const photo = await resizePhoto(files[i]);
+
+            if (session !== photoSession) return;
+
+            draftPhotos.push(photo);
+
+            renderPhotoPreview();
+
+        } catch (error) {
+
+            failed++;
+        }
+    }
+
+    if (session !== photoSession) return;
+
+    processingPhotos = false;
+
+    $("photoHelp").textContent =
+        draftPhotos.length
+        + "枚選択中。最初の1枚が表紙になります。";
+
+    updateSaveButtons();
+
+    if (failed) {
+
+        alert(
+            failed
+            + "枚の写真を読み込めませんでした。"
+            + "JPEGまたはPNG形式でお試しください。"
+        );
+    }
+});
+
+function renderPhotoPreview() {
+
+    const box = $("photoPreview");
+
+    box.replaceChildren();
+
+    draftPhotos.forEach((photo,index) => {
+
+        const wrap = element("div","preview-item");
+
+        const img = element("img");
+
+        img.src = photo;
+        img.alt = "選択した写真" + (index + 1);
+
+        const remove = button("×","",() => {
+
+            if (saving) return;
+
+            draftPhotos.splice(index,1);
+
+            renderPhotoPreview();
+
+            $("photoHelp").textContent =
+                draftPhotos.length + "枚選択中";
+        });
+
+        remove.setAttribute(
+            "aria-label",
+            "写真" + (index + 1) + "を取り消す"
+        );
+
+        wrap.append(img,remove);
+        box.appendChild(wrap);
+
+    });
+}
+
+/* ==============================
+   写真を拡大する
+============================== */
+
+function openViewer(photos,index = 0) {
+
+    if (!photos.length) return;
+
+    viewingPhotos = photos;
+    viewingIndex = index;
+
+    updateViewer();
+
+    showDialog("viewer");
+}
+
+function updateViewer() {
+
+    $("largePhoto").src = viewingPhotos[viewingIndex];
+
+    $("photoNumber").textContent =
+        (viewingIndex + 1)
+        + " / "
+        + viewingPhotos.length;
+
+    $("prevPhoto").disabled = viewingPhotos.length < 2;
+    $("nextPhoto").disabled = viewingPhotos.length < 2;
+}
+
+$("prevPhoto").onclick = () => {
+
+    viewingIndex =
+        (viewingIndex - 1 + viewingPhotos.length)
+        % viewingPhotos.length;
+
+    updateViewer();
+};
+
+$("nextPhoto").onclick = () => {
+
+    viewingIndex =
+        (viewingIndex + 1) % viewingPhotos.length;
+
+    updateViewer();
+};
+
+$("viewer").addEventListener("close",() => {
+
+    $("largePhoto").removeAttribute("src");
+    viewingPhotos = [];
+});
+
+/* ==============================
+   茶会の登録と編集
+============================== */
+
+function openEventForm(record = null) {
+
+    editingEventId = record ? record.id : null;
+
+    $("eventForm").reset();
+
+    $("eventDialogTitle").textContent =
+        record ? "茶会・稽古を編集" : "茶会・稽古の記録";
+
+    if (record) {
+
+        setFields(eventFields,record);
+
+    } else {
+
+        $("eventDate").value = today();
+    }
+
+    showDialog("eventDialog");
+}
+
+$("newEvent").onclick = () => openEventForm();
+
+$("eventForm").addEventListener("submit",async event => {
+
+    event.preventDefault();
+
+    const values = readFields(eventFields);
+
+    if (!values.name) {
+
+        alert("茶会名・お稽古名を入力してください。");
+        return;
+    }
+
+    const previous = findEvent(editingEventId);
+
+    const record = {
+
+        id: editingEventId || newId(),
+
+        ...values,
+
+        createdAt: previous
+            ? previous.createdAt
+            : Date.now(),
+
+        updatedAt: Date.now()
+    };
+
+    const success = await runSave(() =>
+
+        writeDatabase(["events"],transaction => {
+
+            transaction.objectStore("events").put(record);
+
+        })
+    );
+
+    if (success) {
+
+        $("eventDialog").close();
+
+        switchTab("events");
+
+        showEventDetail(record.id);
+    }
+
+});
+
+/* ==============================
+   お道具の登録と編集
+============================== */
+
+function updateEventOptions() {
+
+    const select = $("itemEvent");
+
+    select.replaceChildren(
+        new Option("茶会に関連付けずに登録","")
+    );
+
+    const sorted = [...events].sort((a,b) =>
+        b.date.localeCompare(a.date)
+    );
+
+    sorted.forEach(event => {
+
+        const label = [
+            formatDate(event.date),
+            event.name
+        ].filter(Boolean).join("　");
+
+        select.add(new Option(label,event.id));
+
+    });
+}
+
+function updateItemDate() {
+
+    const event = findEvent($("itemEvent").value);
+
+    if (event) {
+
+        $("itemDate").value = event.date;
+        $("itemDate").disabled = true;
+
+        $("dateHelp").textContent =
+            "関連する茶会の日付を使用します。";
+
+    } else {
+
+        $("itemDate").disabled = false;
+
+        $("dateHelp").textContent =
+            "お道具に出会った日を入力してください。";
+    }
+}
+
+$("itemEvent").onchange = updateItemDate;
+
+function openItemForm(record = null,eventId = "") {
+
+    editingItemId = record ? record.id : null;
+
+    photoSession++;
+
+    processingPhotos = false;
+
+    $("itemForm").reset();
+
+    updateEventOptions();
+
+    $("itemDialogTitle").textContent =
+        record ? "お道具を編集" : "お道具の記録";
+
+    if (record) {
+
+        setFields(itemFields,record);
+
+        $("itemFavorite").checked = Boolean(record.favorite);
+
+        draftPhotos = [...record.photos];
+
+    } else {
+
+        $("itemEvent").value = eventId;
+        $("itemDate").value = today();
+        draftPhotos = [];
+    }
+
+    updateItemDate();
+
+    renderPhotoPreview();
+
+    $("photoHelp").textContent =
+        "複数枚登録できます。最初の1枚が表紙になります。";
+
+    updateSaveButtons();
+
+    showDialog("itemDialog");
+}
+
+$("newItem").onclick = () => openItemForm();
+
+$("itemForm").addEventListener("submit",async event => {
+
+    event.preventDefault();
+
+    if (processingPhotos || saving) return;
+
+    const values = readFields(itemFields);
+
+    if (!values.name) {
+
+        alert("お道具の名称を入力してください。");
+        return;
+    }
+
+    const previous = items.find(
+        item => item.id === editingItemId
+    );
+
+    const record = {
+
+        id: editingItemId || newId(),
+
+        ...values,
+
+        favorite: $("itemFavorite").checked,
+
+        photos: [...draftPhotos],
+
+        createdAt: previous
+            ? previous.createdAt
+            : Date.now(),
+
+        updatedAt: Date.now()
+    };
+
+    const success = await runSave(() =>
+
+        writeDatabase(["items"],transaction => {
+
+            transaction.objectStore("items").put(record);
+
+        })
+    );
+
+    if (success) {
+
+        $("itemDialog").close();
+
+        if (record.eventId && findEvent(record.eventId)) {
+
+            switchTab("events");
+
+            showEventDetail(record.eventId);
+
+        } else {
+
+            switchTab("items");
+
+            notify("お道具を保存しました。");
+        }
+    }
+
+});
+
+/* ==============================
+   お気に入り
+============================== */
+
+async function toggleFavorite(id) {
+
+    const item = items.find(item => item.id === id);
+
+    if (!item || saving) return;
+
+    const updated = {
+
+        ...item,
+
+        favorite: !item.favorite,
+
+        updatedAt: Date.now()
+    };
+
+    const success = await runSave(() =>
+
+        writeDatabase(["items"],transaction => {
+
+            transaction.objectStore("items").put(updated);
+
+        })
+    );
+
+    if (success && $("detailDialog").open) {
+
+        const detail = $("detailDialog");
+
+        if (detail.dataset.type === "event") {
+
+            showEventDetail(detail.dataset.id);
+
+        } else {
+
+            showItemDetail(id);
+        }
+    }
+}
+
+/* ==============================
+   削除
+============================== */
+
+async function deleteItem(id) {
+
+    const item = items.find(item => item.id === id);
+
+    if (!item) return;
+
+    const confirmed = confirm(
+
+        "「" + item.name + "」を削除しますか？\n\n"
+        + "登録した写真も削除されます。"
+        + "この操作は元に戻せません。"
+    );
+
+    if (!confirmed) return;
+
+    const success = await runSave(() =>
+
+        writeDatabase(["items"],transaction => {
+
+            transaction.objectStore("items").delete(id);
+
+        })
+    );
+
+    if (success) {
+
+        $("detailDialog").close();
+
+        notify("お道具を削除しました。");
+    }
+}
+
+async function deleteEvent(id) {
+
+    const event = findEvent(id);
+
+    if (!event) return;
+
+    const linked = relatedItems(id);
+
+    const confirmed = confirm(
+
+        "「" + event.name + "」を削除しますか？\n\n"
+        + "関連するお道具" + linked.length + "件は残し、"
+        + "茶会との関連付けだけを解除します。\n"
+        + "茶会のテーマや覚え書きは削除されます。"
+    );
+
+    if (!confirmed) return;
+
+    const success = await runSave(() =>
+
+        writeDatabase(["events","items"],transaction => {
+
+            transaction.objectStore("events").delete(id);
+
+            const store = transaction.objectStore("items");
+
+            linked.forEach(item => {
+
+                store.put({
+
+                    ...item,
+
+                    eventId: "",
+
+                    date: event.date || item.date,
+
+                    updatedAt: Date.now()
+                });
+            });
+        })
+    );
+
+    if (success) {
+
+        $("detailDialog").close();
+
+        notify("茶会を削除しました。");
+    }
+}
+
+/* ==============================
+   お道具カードの作成
+============================== */
+
+function addInfo(parent,label,value) {
+
+    if (!value) return;
+
+    const p = element("p","info");
+
+    p.append(
+
+        element("span","info-label",label),
+
+        document.createTextNode(value)
+    );
+
+    parent.appendChild(p);
+}
+
+function createItemCard(item) {
+
+    const card = element("article","card");
+
+    const event = findEvent(item.eventId);
+
+    const imageBox = button(
+        "",
+        "card-image",
+        () => showItemDetail(item.id)
+    );
+
+    imageBox.setAttribute(
+        "aria-label",
+        item.name + "の詳細を表示"
+    );
+
+    if (item.photos.length) {
+
+        const img = element("img");
+
+        img.src = item.photos[0];
+        img.alt = item.name;
+        img.loading = "lazy";
+
+        imageBox.appendChild(img);
+
+        if (item.photos.length > 1) {
+
+            imageBox.appendChild(
+
+                element(
+                    "span",
+                    "photo-count",
+                    item.photos.length + "枚"
+                )
+            );
+        }
+
+    } else {
+
+        imageBox.classList.add("no-image");
+        imageBox.textContent = item.category || "茶";
+    }
+
+    const favorite = button(
+
+        item.favorite ? "♥" : "♡",
+
+        "favorite-button",
+
+        () => toggleFavorite(item.id)
+    );
+
+    favorite.setAttribute(
+
+        "aria-label",
+
+        item.favorite
+            ? "お気に入りから外す"
+            : "お気に入りに追加"
+    );
+
+    favorite.setAttribute(
+        "aria-pressed",
+        String(item.favorite)
+    );
+
+    const body = element("div","card-body");
+
+    if (item.category) {
+
+        body.appendChild(
+            element("span","tag",item.category)
+        );
+    }
+
+    if (item.season) {
+
+        body.appendChild(
+            element("span","tag season-tag",item.season)
+        );
+    }
+
+    body.appendChild(element("h3","",item.name));
+
+    if (item.reading) {
+
+        body.appendChild(
+            element("div","reading",item.reading)
+        );
+    }
+
+    addInfo(body,"銘",item.mei);
+    addInfo(body,"作者",item.artist);
+
+    if (event) {
+
+        addInfo(body,"茶会",event.name);
+        addInfo(body,"テーマ",event.theme);
+    }
+
+    if (item.note) {
+
+        body.appendChild(
+            element("p","note-preview",item.note)
+        );
+    }
+
+    const footer = element("div","card-footer");
+
+    footer.append(
+
+        element(
+            "span",
+            "card-date",
+            formatDate(effectiveDate(item))
+        ),
+
+        button(
+            "詳細を見る",
+            "small-button",
+            () => showItemDetail(item.id)
+        )
+    );
+
+    card.append(imageBox,favorite,body,footer);
+
+    return card;
+}
+
+/* ==============================
+   茶会カードの作成
+============================== */
+
+function createThemeBox(event,full = false) {
+
+    const box = element("div","theme-box");
+
+    if (event.theme) {
+
+        box.appendChild(
+            element("p","theme-title",event.theme)
+        );
+    }
+
+    if (event.themeDetail) {
+
+        box.appendChild(
+
+            element(
+                "p",
+                full ? "long-text" : "note-preview",
+                event.themeDetail
+            )
+        );
+    }
+
+    return box;
+}
+
+function createEventCard(event) {
+
+    const card = element("article","event-card");
+
+    const linked = relatedItems(event.id);
+
+    card.appendChild(
+
+        element(
+            "div",
+            "event-date",
+            formatDate(event.date)
+        )
+    );
+
+    card.appendChild(element("h3","",event.name));
+
+    addInfo(card,"場所",event.place);
+
+    if (event.theme || event.themeDetail) {
+
+        card.appendChild(createThemeBox(event));
+    }
+
+    const photos = element("div","event-photos");
+
+    linked.filter(item => item.photos.length)
+        .slice(0,6)
+        .forEach(item => {
+
+            const b = button(
+
+                "",
+                "gallery-button",
+
+                () => showItemDetail(item.id)
+            );
+
+            b.style.flex = "0 0 120px";
+
+            const img = element("img");
+
+            img.src = item.photos[0];
+            img.alt = item.name;
+            img.loading = "lazy";
+
+            img.style.height = "120px";
+            img.style.objectFit = "cover";
+
+            b.appendChild(img);
+            photos.appendChild(b);
+        });
+
+    if (photos.childElementCount) {
+
+        card.appendChild(photos);
+    }
+
+    card.appendChild(
+
+        element(
+            "div",
+            "info",
+            "お道具　" + linked.length + "点"
+        )
+    );
+
+    const links = element("div","event-links");
+
+    links.append(
+
+        button(
+            "茶会の詳細を見る",
+            "secondary",
+            () => showEventDetail(event.id)
+        ),
+
+        button(
+            "＋ お道具を追加",
+            "primary",
+            () => openItemForm(null,event.id)
+        )
+    );
+
+    card.appendChild(links);
+
+    return card;
+}
+
+/* ==============================
+   詳細表示の共通部分
+============================== */
+
+function detailRow(parent,label,value) {
+
+    if (!value) return;
+
+    const row = element("div","detail-row");
+
+    row.append(
+
+        element("span","detail-label",label),
+
+        element("span","",value)
+    );
+
+    parent.appendChild(row);
+}
+
+function detailNote(parent,title,text) {
+
+    if (!text) return;
+
+    const heading = element("h3","",title);
+
+    heading.style.marginTop = "24px";
+    heading.style.color = "var(--green)";
+
+    parent.append(
+
+        heading,
+
+        element("p","long-text",text)
+    );
+}
+
+/* ==============================
+   お道具の詳細
+============================== */
+
+function showItemDetail(id) {
+
+    const item = items.find(item => item.id === id);
+
+    if (!item) return;
+
+    const event = findEvent(item.eventId);
+
+    $("detailDialog").dataset.type = "item";
+    $("detailDialog").dataset.id = id;
+
+    $("detailHeading").textContent = "お道具の詳細";
+
+    const box = $("detailContent");
+
+    box.replaceChildren();
+
+    box.appendChild(
+        element("h3","detail-title",item.name)
+    );
+
+    if (item.reading) {
+
+        box.appendChild(
+            element("p","reading",item.reading)
+        );
+    }
+
+    if (item.photos.length) {
+
+        const gallery = element("div","detail-gallery");
+
+        item.photos.forEach((photo,index) => {
+
+            const b = button(
+
+                "",
+                "gallery-button",
+
+                () => openViewer(item.photos,index)
+            );
+
+            const img = element("img");
+
+            img.src = photo;
+            img.alt = item.name + "の写真" + (index + 1);
+
+            b.appendChild(img);
+            gallery.appendChild(b);
+        });
+
+        box.appendChild(gallery);
+
+        box.appendChild(
+            element("p","help","写真をタップすると拡大できます。")
+        );
+    }
+
+    detailRow(box,"日付",formatDate(effectiveDate(item)));
+
+    detailRow(box,"種類",item.category);
+    detailRow(box,"銘",item.mei);
+    detailRow(box,"作者・窯元",item.artist);
+    detailRow(box,"時代",item.era);
+    detailRow(box,"季節",item.season);
+
+    if (event) {
+
+        detailRow(box,"茶会",event.name);
+        detailRow(box,"場所",event.place);
+
+        if (event.theme || event.themeDetail) {
+
+            box.appendChild(createThemeBox(event,true));
+        }
+
+        box.appendChild(
+
+            button(
+                "関連する茶会を見る",
+                "secondary wide",
+                () => showEventDetail(event.id)
+            )
+        );
+    }
+
+    detailNote(box,"覚え書き",item.note);
+
+    const row = element("div","save-row");
+
+    row.append(
+
+        button(
+            item.favorite ? "♥ お気に入り解除" : "♡ お気に入り",
+            "secondary",
+            () => toggleFavorite(item.id)
+        ),
+
+        button("編集","primary",() => {
+
+            $("detailDialog").close();
+            openItemForm(item);
+        }),
+
+        button(
+            "削除",
+            "danger",
+            () => deleteItem(item.id)
+        )
+    );
+
+    box.appendChild(row);
+
+    showDialog("detailDialog");
+}
+
+/* ==============================
+   茶会の詳細
+============================== */
+
+function showEventDetail(id) {
+
+    const event = findEvent(id);
+
+    if (!event) return;
+
+    $("detailDialog").dataset.type = "event";
+    $("detailDialog").dataset.id = id;
+
+    $("detailHeading").textContent = "茶会・稽古の詳細";
+
+    const box = $("detailContent");
+
+    box.replaceChildren();
+
+    box.appendChild(
+
+        element(
+            "div",
+            "event-date",
+            formatDate(event.date)
+        )
+    );
+
+    box.appendChild(
+        element("h3","detail-title",event.name)
+    );
+
+    detailRow(box,"場所・茶室",event.place);
+
+    if (event.theme || event.themeDetail) {
+
+        box.appendChild(createThemeBox(event,true));
+    }
+
+    detailNote(box,"覚え書き",event.note);
+
+    const actions = element("div","save-row");
+
+    actions.append(
+
+        button("茶会を編集","secondary",() => {
+
+            $("detailDialog").close();
+
+            openEventForm(event);
+        }),
+
+        button(
+            "削除",
+            "danger",
+            () => deleteEvent(event.id)
+        )
+    );
+
+    box.appendChild(actions);
+
+    const linked = relatedItems(event.id);
+
+    const heading = element(
+
+        "h3",
+        "",
+        "お道具の取り合わせ　" + linked.length + "点"
+    );
+
+    heading.style.marginTop = "30px";
+    heading.style.color = "var(--green)";
+
+    box.appendChild(heading);
+
+    const add = button(
+
+        "＋ この茶会のお道具を追加",
+
+        "primary wide",
+
+        () => {
+
+            $("detailDialog").close();
+
+            openItemForm(null,event.id);
+        }
+    );
+
+    add.style.marginBottom = "20px";
+
+    box.appendChild(add);
+
+    const grid = element("div","grid");
+
+    linked.sort((a,b) => a.createdAt - b.createdAt);
+
+    linked.forEach(item => {
+
+        grid.appendChild(createItemCard(item));
+
+    });
+
+    box.appendChild(grid);
+
+    showDialog("detailDialog");
+}
+
+/* ==============================
+   検索・絞り込み
+============================== */
+
+function normalize(text) {
+
+    return String(text || "")
+        .normalize("NFKC")
+        .toLowerCase();
+}
+
+function searchableEvent(event) {
+
+    if (!event) return "";
+
+    return Object.keys(eventFields)
+        .map(key => event[key] || "")
+        .join(" ");
+}
+
+function searchableItem(item) {
+
+    return Object.keys(itemFields)
+        .filter(key => key !== "eventId")
+        .map(key => item[key] || "")
+        .join(" ");
+}
+
+function matchesSearch(text,keywords) {
+
+    const normalized = normalize(text);
+
+    return keywords.every(word =>
+        normalized.includes(word)
+    );
+}
+
+function render() {
+
+    $("eventCount").textContent = events.length;
+    $("itemCount").textContent = items.length;
+
+    $("favoriteCount").textContent =
+        items.filter(item => item.favorite).length;
+
+    const keywords = normalize($("search").value)
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+
+    const category = $("categoryFilter").value;
+    const season = $("seasonFilter").value;
+    const month = $("monthFilter").value;
+
+    const list = $("list");
+
+    list.replaceChildren();
+
+    $("empty").hidden = true;
+
+    $("itemFilters").hidden = currentTab === "events";
+
+    const hasFilters = Boolean(
+
+        keywords.length ||
+        month ||
+        (
+            currentTab !== "events" &&
+            (category || season)
+        )
+    );
+
+    if (currentTab === "events") {
+
+        $("sectionTitle").textContent = "茶会・お稽古の記録";
+
+        list.className = "";
+
+        const results = events.filter(event => {
+
+            if (month && !event.date.startsWith(month)) {
+                return false;
+            }
+
+            const linkedText = relatedItems(event.id)
+                .map(searchableItem)
+                .join(" ");
+
+            return matchesSearch(
+
+                searchableEvent(event) + " " + linkedText,
+
+                keywords
+            );
+
+        });
+
+        results.sort((a,b) =>
+
+            b.date.localeCompare(a.date)
+            || b.createdAt - a.createdAt
+        );
+
+        results.forEach(event => {
+
+            list.appendChild(createEventCard(event));
+        });
+
+        $("resultCount").textContent =
+            results.length + "件の記録";
+
+        if (!results.length) {
+
+            showEmpty(
+
+                hasFilters
+                ? "該当する茶会がありません"
+                : "まだ茶会の記録がありません",
+
+                hasFilters
+                ? "検索条件を変更してください。"
+                : "「＋ 茶会を記録」から始めましょう。"
+            );
+        }
+
+    } else {
+
+        $("sectionTitle").textContent =
+            currentTab === "favorites"
+            ? "お気に入りのお道具"
+            : "お道具一覧";
+
+        list.className = "grid";
+
+        const results = items.filter(item => {
+
+            if (currentTab === "favorites" && !item.favorite) {
+                return false;
+            }
+
+            if (category && item.category !== category) {
+                return false;
+            }
+
+            if (season && item.season !== season) {
+                return false;
+            }
+
+            const date = effectiveDate(item) || "";
+
+            if (month && !date.startsWith(month)) {
+                return false;
+            }
+
+            const event = findEvent(item.eventId);
+
+            const text = searchableItem(item)
+                + " "
+                + searchableEvent(event);
+
+            return matchesSearch(text,keywords);
+        });
+
+        results.sort((a,b) =>
+
+            (effectiveDate(b) || "").localeCompare(
+                effectiveDate(a) || ""
+            )
+            || b.createdAt - a.createdAt
+        );
+
+        results.forEach(item => {
+
+            list.appendChild(createItemCard(item));
+        });
+
+        $("resultCount").textContent =
+            results.length + "点のお道具";
+
+        if (!results.length) {
+
+            if (hasFilters) {
+
+                showEmpty(
+                    "該当するお道具がありません",
+                    "検索条件を変更してください。"
+                );
+
+            } else if (currentTab === "favorites") {
+
+                showEmpty(
+                    "お気に入りはまだありません",
+                    "お道具の♡をタップして登録できます。"
+                );
+
+            } else {
+
+                showEmpty(
+                    "最初のお道具を記録しましょう",
+                    "茶会からでも、お道具単独でも登録できます。"
+                );
+            }
+        }
+    }
+}
+
+function showEmpty(title,text) {
+
+    $("emptyTitle").textContent = title;
+    $("emptyText").textContent = text;
+    $("empty").hidden = false;
+}
+
+function resetFilters() {
+
+    $("search").value = "";
+    $("categoryFilter").value = "";
+    $("seasonFilter").value = "";
+    $("monthFilter").value = "";
+}
+
+function switchTab(tab) {
+
+    currentTab = tab;
+
+    document.querySelectorAll(".tab").forEach(b => {
+
+        const active = b.dataset.tab === tab;
+
+        b.classList.toggle("active",active);
+
+        b.setAttribute("aria-pressed",String(active));
+
+    });
+
+    resetFilters();
+
+    render();
+}
+
+document.querySelectorAll(".tab").forEach(b => {
+
+    b.addEventListener("click",() => {
+
+        switchTab(b.dataset.tab);
+    });
+
+});
+
+$("search").oninput = render;
+$("categoryFilter").onchange = render;
+$("seasonFilter").onchange = render;
+$("monthFilter").onchange = render;
+
+$("clearFilters").onclick = () => {
+
+    resetFilters();
+
+    render();
+};
+
+/* ==============================
+   バックアップの保存
+============================== */
+
+$("exportButton").onclick = async () => {
+
+    if (!db || saving) return;
+
+    try {
+
+        const [savedEvents,savedItems] = await Promise.all([
+
+            getAll("events"),
+            getAll("items")
+        ]);
+
+        const data = {
+
+            app: "TeaUtensilNotebook",
+
+            version: 1,
+
+            exportedAt: new Date().toISOString(),
+
+            events: savedEvents,
+
+            items: savedItems
+        };
+
+        const blob = new Blob(
+
+            [JSON.stringify(data)],
+
+            {type:"application/json"}
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+
+        link.download =
+            "茶道具帖_バックアップ_" + today() + ".json";
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url),60000);
+
+        notify("バックアップの保存を開始しました。");
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("バックアップを作成できませんでした。");
+    }
+};
+
+/* ==============================
+   バックアップの確認
+============================== */
+
+function validateBackup(data) {
+
+    if (
+        !data ||
+        data.app !== "TeaUtensilNotebook" ||
+        data.version !== 1 ||
+        !Array.isArray(data.events) ||
+        !Array.isArray(data.items)
+    ) {
+
+        throw new Error(
+            "茶道具帖のバックアップファイルではありません。"
+        );
+    }
+
+    function checkRecord(record,fields) {
+
+        if (
+            !record ||
+            typeof record.id !== "string" ||
+            !record.id ||
+            typeof record.name !== "string" ||
+            !record.name.trim() ||
+            !Number.isFinite(record.createdAt) ||
+            !Number.isFinite(record.updatedAt)
+        ) {
+
+            throw new Error("記録の形式が正しくありません。");
+        }
+
+        Object.keys(fields).forEach(key => {
+
+            if (typeof record[key] !== "string") {
+
+                throw new Error("記録の項目が不足しています。");
+            }
+        });
+    }
+
+    const eventIds = new Set();
+    const itemIds = new Set();
+
+    data.events.forEach(event => {
+
+        checkRecord(event,eventFields);
+
+        if (eventIds.has(event.id)) {
+
+            throw new Error("茶会の管理番号が重複しています。");
+        }
+
+        eventIds.add(event.id);
+    });
+
+    data.items.forEach(item => {
+
+        checkRecord(item,itemFields);
+
+        if (itemIds.has(item.id)) {
+
+            throw new Error("お道具の管理番号が重複しています。");
+        }
+
+        itemIds.add(item.id);
+
+        if (
+            item.eventId &&
+            !eventIds.has(item.eventId)
+        ) {
+
+            throw new Error("関連する茶会が見つかりません。");
+        }
+
+        if (
+            typeof item.favorite !== "boolean" ||
+            !Array.isArray(item.photos) ||
+            !item.photos.every(photo =>
+
+                typeof photo === "string" &&
+
+                /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/
+                    .test(photo)
+            )
+        ) {
+
+            throw new Error("写真の形式が正しくありません。");
+        }
+    });
+}
+
+/* ==============================
+   バックアップから復元
+============================== */
+
+$("importButton").onclick = () => {
+
+    $("importFile").click();
+};
+
+$("importFile").onchange = async () => {
+
+    const file = $("importFile").files[0];
+
+    $("importFile").value = "";
+
+    if (!file || saving) return;
+
+    try {
+
+        const text = await file.text();
+
+        const data = JSON.parse(text);
+
+        validateBackup(data);
+
+        const confirmed = confirm(
+
+            "バックアップから復元します。\n\n"
+
+            + "茶会・稽古　" + data.events.length + "件\n"
+
+            + "お道具　" + data.items.length + "点\n\n"
+
+            + "現在の端末にある記録は、"
+            + "バックアップの内容にすべて置き換わります。\n\n"
+
+            + "現在の記録を残したい場合は、"
+            + "キャンセルして先にバックアップしてください。\n\n"
+
+            + "復元しますか？"
+        );
+
+        if (!confirmed) return;
+
+        const success = await runSave(() =>
+
+            writeDatabase(["events","items"],transaction => {
+
+                const eventStore = transaction.objectStore("events");
+
+                const itemStore = transaction.objectStore("items");
+
+                eventStore.clear();
+                itemStore.clear();
+
+                data.events.forEach(event => {
+
+                    eventStore.put(event);
+                });
+
+                data.items.forEach(item => {
+
+                    itemStore.put(item);
+                });
+            })
+        );
+
+        if (success) {
+
+            switchTab("items");
+
+            notify("バックアップを復元しました。");
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+            "バックアップを読み込めませんでした。\n"
+            + error.message
+        );
+    }
+};
+
+/* ==============================
+   初期設定
+============================== */
+
+async function initialize() {
+
+    fillSelect("itemCategory",categories);
+    fillSelect("categoryFilter",categories);
+
+    fillSelect("itemSeason",seasons);
+    fillSelect("seasonFilter",seasons);
+
+    try {
+
+        db = await openDatabase();
+
+        await refresh();
+
+        $("warning").hidden = true;
+
+        $("newEvent").disabled = false;
+        $("newItem").disabled = false;
+
+        $("exportButton").disabled = false;
+        $("importButton").disabled = false;
+
+        db.onversionchange = () => {
+
+            db.close();
+
+            $("warning").hidden = false;
+
+            $("warning").textContent =
+                "保存機能が更新されました。ページを再読み込みしてください。";
+        };
+
+    } catch (error) {
+
+        console.error(error);
+
+        $("warning").hidden = false;
+
+        $("warning").textContent =
+            "ブラウザの保存機能を利用できません。"
+            + "プライベートブラウズや保存容量の設定をご確認ください。"
+            + "記録の消失を防ぐため、新規登録を停止しています。";
+    }
+}
+
+initialize();
+
+</script>
+<!-- ========================================
+     参考URLの複数登録機能
+     茶会・お道具の両方に対応
+======================================== -->
+
+<style>
+
+.reference-section {
+    margin: 25px 0;
+    padding: 20px;
+    background: #f5f3eb;
+    border: 1px solid #ded9ca;
+    border-radius: 12px;
+}
+
+.reference-heading {
+    color: #354e3d;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.reference-help {
+    color: #757468;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.reference-entry {
+    background: #fffefa;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid #ded9ca;
+    margin-bottom: 15px;
+}
+
+.reference-entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.reference-number {
+    color: #536e57;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.reference-delete {
+    border: 1px solid #e2c8c2;
+    border-radius: 8px;
+    background: white;
+    color: #a44939;
+    font-size: 14px;
+    padding: 6px 13px;
+    min-height: 40px;
+}
+
+.reference-entry label {
+    display: block;
+    font-size: 15px;
+    color: #536e57;
+    margin: 10px 0 5px;
+}
+
+.reference-entry input {
+    width: 100%;
+    font-size: 17px;
+    background: white;
+}
+
+.reference-add {
+    display: block;
+    width: 100%;
+    border: 1.5px dashed #8eaa91;
+    border-radius: 9px;
+    background: #e9efe5;
+    color: #354e3d;
+    padding: 13px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.reference-add:hover {
+    background: #dce7d8;
+}
+
+.reference-display {
+    margin: 25px 0;
+}
+
+.reference-display h3 {
+    color: #354e3d;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.reference-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #f0f3eb;
+    border: 1px solid #dce4d6;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #354e3d;
+    overflow-wrap: anywhere;
+}
+
+.reference-link:hover {
+    background: #e0eadc;
+}
+
+.reference-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.reference-link-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.reference-link-title {
+    display: block;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.reference-domain {
+    display: block;
+    font-size: 13px;
+    color: #77796e;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
+.reference-arrow {
+    color: #a68446;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.reference-error {
+    color: #a44939;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+@media(max-width:600px) {
+
+    .reference-section {
+        padding: 14px;
+    }
+
+    .reference-entry {
+        padding: 12px;
+    }
+
+    .reference-link {
+        padding: 13px;
+        gap: 9px;
+    }
+
+    .reference-link-title {
+        font-size: 16px;
+    }
+}
+
+</style>
+
+<script>
+
+(function () {
+
+    /* ====================================
+       参考URL入力欄の準備
+    ==================================== */
+
+    const referenceLists = {};
+
+    let referenceCounter = 0;
+
+    function createReferenceSection(type) {
+
+        const form = document.getElementById(
+            type === "item" ? "itemForm" : "eventForm"
+        );
+
+        if (!form) return;
+
+        const section = document.createElement("section");
+
+        section.className = "reference-section";
+
+        const heading = document.createElement("div");
+
+        heading.className = "reference-heading";
+
+        heading.textContent = "🔗 参考URL";
+
+        const help = document.createElement("div");
+
+        help.className = "reference-help";
+
+        help.textContent =
+            type === "event"
+            ? "茶会の案内、茶室、テーマに関する資料などを登録できます。"
+            : "作者や窯元、美術館の解説、参考資料などを登録できます。";
+
+        const list = document.createElement("div");
+
+        referenceLists[type] = list;
+
+        const addButton = document.createElement("button");
+
+        addButton.type = "button";
+
+        addButton.className = "reference-add";
+
+        addButton.textContent = "＋ 参考URLを追加する";
+
+        addButton.addEventListener("click",function () {
+
+            const entry = addReferenceEntry(type);
+
+            entry.querySelector(".reference-title").focus();
+
+        });
+
+        section.append(
+            heading,
+            help,
+            list,
+            addButton
+        );
+
+        const position =
+            form.querySelector(".favorite-check")
+            || form.querySelector(".save-row");
+
+        form.insertBefore(section,position);
+
+    }
+
+    /* ====================================
+       参考URLを1件追加
+    ==================================== */
+
+    function addReferenceEntry(type,data = {}) {
+
+        const list = referenceLists[type];
+
+        referenceCounter++;
+
+        const uniqueId =
+            "reference-" + type + "-" + referenceCounter;
+
+        const entry = document.createElement("div");
+
+        entry.className = "reference-entry";
+
+        const header = document.createElement("div");
+
+        header.className = "reference-entry-header";
+
+        const number = document.createElement("span");
+
+        number.className = "reference-number";
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.type = "button";
+
+        deleteButton.className = "reference-delete";
+
+        deleteButton.textContent = "削除";
+
+        deleteButton.addEventListener("click",function () {
+
+            entry.remove();
+
+            updateReferenceNumbers(type);
+
+        });
+
+        header.append(number,deleteButton);
+
+        const titleLabel = document.createElement("label");
+
+        titleLabel.textContent = "タイトル（任意）";
+
+        titleLabel.htmlFor = uniqueId + "-title";
+
+        const titleInput = document.createElement("input");
+
+        titleInput.type = "text";
+
+        titleInput.id = uniqueId + "-title";
+
+        titleInput.className = "reference-title";
+
+        titleInput.placeholder =
+            type === "event"
+            ? "例：茶会の案内、七夕の由来"
+            : "例：京都国立博物館の解説";
+
+        titleInput.value = data.title || "";
+
+        const urlLabel = document.createElement("label");
+
+        urlLabel.textContent = "URL";
+
+        urlLabel.htmlFor = uniqueId + "-url";
+
+        const urlInput = document.createElement("input");
+
+        urlInput.type = "text";
+
+        urlInput.inputMode = "url";
+
+        urlInput.id = uniqueId + "-url";
+
+        urlInput.className = "reference-url";
+
+        urlInput.placeholder = "https://";
+
+        urlInput.autocomplete = "off";
+
+        urlInput.spellcheck = false;
+
+        urlInput.value = data.url || "";
+
+        const error = document.createElement("div");
+
+        error.className = "reference-error";
+
+        error.hidden = true;
+
+        error.setAttribute("role","alert");
+
+        function clearError() {
+
+            error.hidden = true;
+
+            urlInput.removeAttribute("aria-invalid");
+
+        }
+
+        titleInput.addEventListener("input",clearError);
+
+        urlInput.addEventListener("input",clearError);
+
+        entry.append(
+            header,
+            titleLabel,
+            titleInput,
+            urlLabel,
+            urlInput,
+            error
+        );
+
+        list.appendChild(entry);
+
+        updateReferenceNumbers(type);
+
+        return entry;
+
+    }
+
+    /* ====================================
+       参考URLの番号を振り直す
+    ==================================== */
+
+    function updateReferenceNumbers(type) {
+
+        const numbers = referenceLists[type]
+            .querySelectorAll(".reference-number");
+
+        numbers.forEach(function (number,index) {
+
+            number.textContent =
+                "参考URL " + (index + 1);
+
+        });
+
+    }
+
+    /* ====================================
+       URLの形式を確認する
+    ==================================== */
+
+    function normalizeURL(value) {
+
+        let url = String(value || "").trim();
+
+        if (!url) return "";
+
+        if (/\s/.test(url)) return null;
+
+        if (/^\/\//.test(url)) {
+
+            url = "https:" + url;
+
+        } else if (!/^https?:\/\//i.test(url)) {
+
+            if (/^[a-z][a-z0-9+.-]*:/i.test(url)) {
+
+                return null;
+
+            }
+
+            url = "https://" + url;
+
+        }
+
+        try {
+
+            const parsed = new URL(url);
+
+            if (
+                parsed.protocol !== "https:" &&
+                parsed.protocol !== "http:"
+            ) {
+
+                return null;
+
+            }
+
+            if (
+                !parsed.hostname ||
+                parsed.username ||
+                parsed.password
+            ) {
+
+                return null;
+
+            }
+
+            if (
+                !parsed.hostname.includes(".") &&
+                parsed.hostname !== "localhost" &&
+                !parsed.hostname.includes(":")
+            ) {
+
+                return null;
+
+            }
+
+            return parsed.href;
+
+        } catch (error) {
+
+            return null;
+
+        }
+
+    }
+
+    /* ====================================
+       登録された参考URLを読み取る
+    ==================================== */
+
+    function getReferences(type,showErrors = false) {
+
+        const entries = referenceLists[type]
+            .querySelectorAll(".reference-entry");
+
+        const references = [];
+
+        let invalid = false;
+
+        let firstInvalid = null;
+
+        entries.forEach(function (entry) {
+
+            const titleInput =
+                entry.querySelector(".reference-title");
+
+            const urlInput =
+                entry.querySelector(".reference-url");
+
+            const error =
+                entry.querySelector(".reference-error");
+
+            const title = titleInput.value.trim();
+
+            const rawURL = urlInput.value.trim();
+
+            error.hidden = true;
+
+            if (!title && !rawURL) return;
+
+            const url = normalizeURL(rawURL);
+
+            if (!url) {
+
+                invalid = true;
+
+                if (showErrors) {
+
+                    error.textContent =
+                        rawURL
+                        ? "正しいURLを入力してください。"
+                        : "タイトルに対応するURLを入力してください。";
+
+                    error.hidden = false;
+
+                    urlInput.setAttribute(
+                        "aria-invalid",
+                        "true"
+                    );
+
+                    if (!firstInvalid) {
+
+                        firstInvalid = urlInput;
+
+                    }
+
+                }
+
+                return;
+
+            }
+
+            references.push({
+
+                title: title,
+
+                url: url
+
+            });
+
+        });
+
+        if (invalid) {
+
+            if (firstInvalid) {
+
+                firstInvalid.focus();
+
+                firstInvalid.scrollIntoView({
+                    block: "center"
+                });
+
+            }
+
+            return null;
+
+        }
+
+        return references;
+
+    }
+
+    /* ====================================
+       編集画面に既存のURLを表示
+    ==================================== */
+
+    function setReferences(type,record) {
+
+        referenceLists[type].replaceChildren();
+
+        const references =
+            record && Array.isArray(record.references)
+            ? record.references
+            : [];
+
+        if (references.length === 0) {
+
+            addReferenceEntry(type);
+
+        } else {
+
+            references.forEach(function (reference) {
+
+                addReferenceEntry(type,reference);
+
+            });
+
+        }
+
+    }
+
+    /* ====================================
+       登録前のURLチェック
+    ==================================== */
+
+    function registerValidation(type,formId) {
+
+        document.getElementById(formId)
+            .addEventListener("submit",function (event) {
+
+                const references = getReferences(type,true);
+
+                if (references === null) {
+
+                    event.preventDefault();
+
+                    event.stopImmediatePropagation();
+
+                }
+
+            },true);
+
+    }
+
+    /* ====================================
+       詳細画面のリンク一覧
+    ==================================== */
+
+    function createReferenceDisplay(record) {
+
+        if (
+            !record ||
+            !Array.isArray(record.references) ||
+            record.references.length === 0
+        ) {
+
+            return null;
+
+        }
+
+        const section = document.createElement("section");
+
+        section.className = "reference-display";
+
+        const heading = document.createElement("h3");
+
+        heading.textContent = "参考資料";
+
+        section.appendChild(heading);
+
+        let validCount = 0;
+
+        record.references.forEach(function (reference) {
+
+            if (!reference) return;
+
+            const url = normalizeURL(reference.url);
+
+            if (!url) return;
+
+            validCount++;
+
+            const link = document.createElement("a");
+
+            link.className = "reference-link";
+
+            link.href = url;
+
+            link.target = "_blank";
+
+            link.rel = "noopener noreferrer";
+
+            const icon = document.createElement("span");
+
+            icon.className = "reference-icon";
+
+            icon.textContent = "🔗";
+
+            const content = document.createElement("span");
+
+            content.className = "reference-link-content";
+
+            const title = document.createElement("span");
+
+            title.className = "reference-link-title";
+
+            title.textContent =
+                reference.title || url;
+
+            content.appendChild(title);
+
+            if (reference.title) {
+
+                const domain = document.createElement("span");
+
+                domain.className = "reference-domain";
+
+                domain.textContent = new URL(url).hostname;
+
+                content.appendChild(domain);
+
+            }
+
+            const arrow = document.createElement("span");
+
+            arrow.className = "reference-arrow";
+
+            arrow.textContent = "↗";
+
+            link.append(icon,content,arrow);
+
+            section.appendChild(link);
+
+        });
+
+        return validCount > 0 ? section : null;
+
+    }
+
+    function displayReferences(record) {
+
+        const section = createReferenceDisplay(record);
+
+        if (!section) return;
+
+        const box = document.getElementById("detailContent");
+
+        const buttonRow = box.querySelector(".save-row");
+
+        if (buttonRow) {
+
+            box.insertBefore(section,buttonRow);
+
+        } else {
+
+            box.appendChild(section);
+
+        }
+
+    }
+
+    /* ====================================
+       入力欄を追加する
+    ==================================== */
+
+    createReferenceSection("item");
+
+    createReferenceSection("event");
+
+    registerValidation("item","itemForm");
+
+    registerValidation("event","eventForm");
+
+    /* ====================================
+       既存の登録画面と連携
+    ==================================== */
+
+    const originalOpenItemForm = openItemForm;
+
+    openItemForm = function (record = null,eventId = "") {
+
+        originalOpenItemForm(record,eventId);
+
+        setReferences("item",record);
+
+    };
+
+    const originalOpenEventForm = openEventForm;
+
+    openEventForm = function (record = null) {
+
+        originalOpenEventForm(record);
+
+        setReferences("event",record);
+
+    };
+
+    /* ====================================
+       記録の保存処理と連携
+    ==================================== */
+
+    const originalReadFields = readFields;
+
+    readFields = function (fields) {
+
+        const record = originalReadFields(fields);
+
+        if (fields === itemFields) {
+
+            record.references =
+                getReferences("item") || [];
+
+        }
+
+        if (fields === eventFields) {
+
+            record.references =
+                getReferences("event") || [];
+
+        }
+
+        return record;
+
+    };
+
+    /* ====================================
+       お道具の詳細画面に表示
+    ==================================== */
+
+    const originalShowItemDetail = showItemDetail;
+
+    showItemDetail = function (id) {
+
+        originalShowItemDetail(id);
+
+        const record = items.find(function (item) {
+
+            return item.id === id;
+
+        });
+
+        if (record) {
+
+            displayReferences(record);
+
+        }
+
+    };
+
+    /* ====================================
+       茶会の詳細画面に表示
+    ==================================== */
+
+    const originalShowEventDetail = showEventDetail;
+
+    showEventDetail = function (id) {
+
+        originalShowEventDetail(id);
+
+        const record = events.find(function (event) {
+
+            return event.id === id;
+
+        });
+
+        if (record) {
+
+            displayReferences(record);
+
+        }
+
+    };
+
+    /* ====================================
+       キーワード検索に参考URLを追加
+    ==================================== */
+
+    function referenceSearchText(record) {
+
+        if (
+            !record ||
+            !Array.isArray(record.references)
+        ) {
+
+            return "";
+
+        }
+
+        return record.references.map(function (reference) {
+
+            return reference
+                ? (reference.title || "")
+                    + " "
+                    + (reference.url || "")
+                : "";
+
+        }).join(" ");
+
+    }
+
+    const originalSearchableItem = searchableItem;
+
+    searchableItem = function (item) {
+
+        return originalSearchableItem(item)
+            + " "
+            + referenceSearchText(item);
+
+    };
+
+    const originalSearchableEvent = searchableEvent;
+
+    searchableEvent = function (event) {
+
+        return originalSearchableEvent(event)
+            + " "
+            + referenceSearchText(event);
+
+    };
+
+    /* ====================================
+       バックアップの復元にも対応
+       以前のバックアップも読み込み可能
+    ==================================== */
+
+    const originalValidateBackup = validateBackup;
+
+    validateBackup = function (data) {
+
+        originalValidateBackup(data);
+
+        const records = [
+            ...data.events,
+            ...data.items
+        ];
+
+        records.forEach(function (record) {
+
+            if (record.references === undefined) {
+
+                record.references = [];
+
+                return;
+
+            }
+
+            if (!Array.isArray(record.references)) {
+
+                throw new Error(
+                    "参考URLの形式が正しくありません。"
+                );
+
+            }
+
+            record.references = record.references.map(
+                function (reference) {
+
+                    if (
+                        !reference ||
+                        typeof reference.url !== "string" ||
+                        (
+                            reference.title !== undefined &&
+                            typeof reference.title !== "string"
+                        )
+                    ) {
+
+                        throw new Error(
+                            "参考URLの項目が正しくありません。"
+                        );
+
+                    }
+
+                    const url = normalizeURL(reference.url);
+
+                    if (!url) {
+
+                        throw new Error(
+                            "正しくない参考URLが含まれています。"
+                        );
+
+                    }
+
+                    return {
+
+                        title: reference.title || "",
+
+                        url: url
+
+                    };
+
+                }
+            );
+
+        });
+
+    };
+
+})();
+
+</script>
+</body>
+</html>
