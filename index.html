@@ -4562,5 +4562,99 @@ initialize();
 })();
 
 </script>
+   <!-- ========================================
+     Googleスプレッドシート・ドライブ連携（GAS）
+======================================== -->
+<script>
+(function () {
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbwVYZi75KYZbWolKnwGh1TaJK23GmVuDFkW_87iG8QpU7KvGgdpouNK09NkctRjrXVu/exec";
+
+    const footerEl = document.querySelector("footer");
+    if (footerEl) {
+        footerEl.innerHTML = "わたしの茶道具帖<br>記録はGoogleスプレッドシートとドライブに保存されます。";
+    }
+
+    async function fetchFromGAS() {
+        const res = await fetch(GAS_URL);
+        if (!res.ok) throw new Error("データの読み込みに失敗しました。");
+        const data = await res.json();
+        if (data.status !== "ok") throw new Error(data.message || "読み込みエラー");
+        return data;
+    }
+
+    async function postToGAS(payload) {
+        const res = await fetch(GAS_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("通信に失敗しました。");
+        const data = await res.json();
+        if (data.status !== "ok") throw new Error(data.message || "保存エラー");
+        return data;
+    }
+
+    getAll = async function (storeName) {
+        return storeName === "events" ? events : items;
+    };
+
+    refresh = async function () {
+        const data = await fetchFromGAS();
+        events = data.events || [];
+        items = data.items || [];
+        render();
+    };
+
+    writeDatabase = async function (storeNames, operation) {
+        const ops = [];
+        const fakeTx = {
+            objectStore(name) {
+                return {
+                    put(record) { ops.push({ store: name, type: "put", record }); },
+                    delete(id) { ops.push({ store: name, type: "delete", id }); },
+                    clear() { ops.push({ store: name, type: "clear" }); }
+                };
+            }
+        };
+        operation(fakeTx);
+
+        const deletedEventIds = new Set(
+            ops.filter(o => o.store === "events" && o.type === "delete").map(o => o.id)
+        );
+
+        for (const op of ops) {
+            if (op.store === "events" && op.type === "put") {
+                await postToGAS({ action: "saveEvent", record: op.record });
+            } else if (op.store === "events" && op.type === "delete") {
+                const ev = findEvent(op.id);
+                await postToGAS({ action: "deleteEvent", id: op.id, eventDate: ev ? ev.date : "" });
+            } else if (op.store === "items" && op.type === "put") {
+                if (deletedEventIds.size > 0 && op.record.eventId === "") continue;
+                await postToGAS({ action: "saveItem", record: op.record });
+            } else if (op.store === "items" && op.type === "delete") {
+                await postToGAS({ action: "deleteItem", id: op.id });
+            }
+        }
+    };
+
+    // 初回読み込み
+    (async function initGAS() {
+        db = true;
+        try {
+            $("resultCount").textContent = "Googleから読み込み中…";
+            await refresh();
+            $("warning").hidden = true;
+            $("newEvent").disabled = false;
+            $("newItem").disabled = false;
+            $("exportButton").disabled = false;
+            $("importButton").disabled = false;
+        } catch (err) {
+            console.error(err);
+            $("warning").hidden = false;
+            $("warning").textContent = "Googleスプレッドシートの読み込みに失敗しました。少し時間を置いて再読み込みしてください。";
+        }
+    })();
+})();
+</script>
 </body>
 </html>
